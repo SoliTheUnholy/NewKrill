@@ -1,0 +1,39 @@
+﻿.curtain {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: clip;
+  background: var(--color-blue-900);
+  pointer-events: none;
+}
+
+.curtain::backdrop { background: transparent; pointer-events: none; }
+
+.curtain[data-phase="cover"] {
+  animation: cover 400ms ease-in-out both;
+}
+
+.curtain[data-phase="reveal"] {
+  animation: reveal 400ms ease-in-out both;
+}
+
+@keyframes cover {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+
+@keyframes reveal {
+  from { clip-path: inset(0); }
+  to { clip-path: inset(100% 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain { visibility: hidden; }
+  .curtain[data-phase] { animation: none; }
+}

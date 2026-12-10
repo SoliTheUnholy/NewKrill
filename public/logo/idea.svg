@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="510" height="560" viewBox="0 0 10.2 11.2"
+     role="img" aria-labelledby="title desc">
+  <title id="title">Red geometric annotation with one-third-X spacing</title>
+  <desc id="desc">
+    Geometric construction based on X: lower-right circle quadrants with radii
+    4X and 2X, 2X squares, 2X right triangles, a center X square, one-third-X
+    gaps and bands, and two adjacent one-third-X by 2X lower-right connectors.
+  </desc>
+
+  <!-- All coordinates are expressed in multiples of X (1 SVG unit = 1X). -->
+  <g fill="none"
+     stroke="#ed1c24"
+     stroke-width="0.08"
+     stroke-linecap="butt"
+     stroke-linejoin="miter">
+
+    <!-- Lower-right quadrants of the concentric circles: R = 4X and R = 2X.
+         The right-side group is shifted one-third X outward. -->
+    <path d="M 9.4333333333 4.5 A 4 4 0 0 1 5.4333333333 8.5"/>
+    <path d="M 7.4333333333 4.5 A 2 2 0 0 1 5.4333333333 6.5"/>
+
+    <!-- Top-left 2X square moved outward by one-third X. -->
+    <rect x="2.7666666667" y="4.1666666667" width="2" height="2"/>
+
+    <!-- 2X by one-third-X rectangle between the top-left and middle-left squares. -->
+    <rect x="2.7666666667" y="6.1666666667" width="2" height="0.3333333333"/>
+
+    <!-- Middle-left 2X square. -->
+    <rect x="2.7666666667" y="6.5" width="2" height="2"/>
+
+    <!-- A one-third-X gap separates the middle-left square from this
+         one-third-X by 2X rectangle. -->
+    <rect x="5.1" y="6.5" width="0.3333333333" height="2"/>
+
+    <!-- Middle right triangle shifted one-third X outward with the right-side group. -->
+    <path d="M 5.4333333333 6.5 L 7.4333333333 6.5 L 5.4333333333 8.5 Z"/>
+
+    <!-- 2X by one-third-X rectangle above the upper-right shape. -->
+    <rect x="7.4333333333" y="4.1666666667" width="2" height="0.3333333333"/>
+
+    <!-- Upper-right triangle shifted one-third X outward with the right-side group. -->
+    <path d="M 7.4333333333 4.5 L 9.4333333333 4.5 L 7.4333333333 6.5 Z"/>
+
+    <!-- Lower row: a one-third-X gap below the middle row. -->
+    <rect x="2.7666666667" y="8.8333333333" width="2" height="2"/>
+    <!-- Right triangle shifted one-third X left. -->
+    <path d="M 4.7666666667 8.8333333333 L 6.7666666667 8.8333333333 L 6.7666666667 10.8333333333 Z"/>
+    <!-- The former thick connector is now two one-third-X by 2X rectangles. -->
+    <rect x="6.7666666667" y="8.8333333333" width="0.3333333333" height="2"/>
+    <rect x="7.1" y="8.8333333333" width="0.3333333333" height="2"/>
+    <!-- Lower-right square moved outward by one-third X. -->
+    <rect x="7.4333333333" y="8.8333333333" width="2" height="2"/>
+
+    <!-- Center X square: its bottom-left corner is 5/3X right and
+         1.764298X above the bottom-left corner of the lower-left square. -->
+    <rect x="4.4333333334" y="8.0690353333" width="1" height="1"/>
+  </g>
+</svg>

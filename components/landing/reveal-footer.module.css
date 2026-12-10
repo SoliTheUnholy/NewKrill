@@ -1,0 +1,8 @@
+.footer { --footer-size: max(28rem, 72svh); height: var(--footer-size); position: relative; clip-path: inset(0); background: var(--color-blue-950); color: white; }
+.panel { position: fixed; inset: auto 0 0; height: var(--footer-size); display: flex; flex-direction: column; justify-content: center; padding: 2rem 7vw; }
+.panel h2 { font-size: clamp(4rem,9vw,10rem); line-height: .91; font-weight: 500; letter-spacing: -.075em; margin-bottom: 1.65rem; }
+.panel em { font-family: Georgia, serif; font-weight: 400; color: var(--color-blue-200); }
+@media (prefers-reduced-motion: reduce), (max-height: 510px) {
+  .footer { height: auto; }
+  .panel { position: static; height: auto; padding-block: 4rem 2rem; opacity: 1 !important; }
+}
