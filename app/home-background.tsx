@@ -13,7 +13,8 @@ export function HomeBackground() {
 				cellSize={18}
 				density={0.8}
 				glyphOpacity={0.85}
-				glow={0.2}
+				glow={0}
+				dpr={1}
 				depthOfField={0}
 				flicker={0.2}
 				softness={0.5}
