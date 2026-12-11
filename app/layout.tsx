@@ -32,7 +32,7 @@ export default function RootLayout({
 	return (
 		<html
 			lang="en"
-			className={cn("font-sans motion-safe:scroll-smooth", outfit.variable)}
+			className={cn("font-sans motion-safe:[&:not(.lenis)]:scroll-smooth", outfit.variable)}
 			data-scroll-behavior="smooth"
 			suppressHydrationWarning
 		>

@@ -1,26 +1,42 @@
 "use client"
 
-import LocomotiveScroll from "locomotive-scroll"
+import type LocomotiveScroll from "locomotive-scroll"
 import { useEffect } from "react"
 
 export function SmoothScroll() {
 	useEffect(() => {
-		const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
+		const smoothWheel = window.matchMedia(
+			"(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)"
+		)
 		let scroll: LocomotiveScroll | undefined
-		// Let React's development effect replay cancel setup before listeners are attached.
-		const setup = requestAnimationFrame(() => {
+		let disposed = false
+
+		async function sync() {
+			if (!smoothWheel.matches) {
+				scroll?.destroy()
+				scroll = undefined
+				return
+			}
+
+			const { default: LocomotiveScroll } = await import("locomotive-scroll")
+			if (disposed || !smoothWheel.matches || scroll) return
+
 			scroll = new LocomotiveScroll({
 				lenisOptions: {
 					anchors: true,
 					allowNestedScroll: true,
 					stopInertiaOnNavigate: true,
-					virtualScroll: () => !reducedMotion.matches,
+					virtualScroll: ({ event }) => event.type === "wheel",
 				},
 			})
-		})
+		}
+
+		void sync()
+		smoothWheel.addEventListener("change", sync)
 
 		return () => {
-			cancelAnimationFrame(setup)
+			disposed = true
+			smoothWheel.removeEventListener("change", sync)
 			scroll?.destroy()
 		}
 	}, [])

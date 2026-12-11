@@ -1,21 +1,21 @@
 import GradientASCII from "@/components/backgrounds/gradient-ascii"
+import { useTheme } from "next-themes"
 
-export function HomeBackground({ paused }: { paused: boolean }) {
+export function HomeBackground() {
+	const { theme } = useTheme()
 	return (
 		<div
 			aria-hidden="true"
 			className="absolute inset-0"
 		>
-			{/* <GradientASCII
-				paused={paused}
+			<GradientASCII
 				colors={["#1e3fd8", "#f6f8ff", "#a5d8ff", "#38bdf8"]}
 				shape="horizon"
 				characters=" =+xX0S8#@"
 				cellSize={18}
 				density={0.8}
 				glyphOpacity={0.85}
-				glow={0}
-				dpr={1}
+				glow={0.2}
 				depthOfField={0}
 				flicker={0.2}
 				softness={0.5}
@@ -29,8 +29,8 @@ export function HomeBackground({ paused }: { paused: boolean }) {
 				scrambleRadius={0.1}
 				clickEffect="wave"
 				intro
-				lightMode={false}
-			/> */}
+				lightMode={theme === "light"}
+			/>
 		</div>
 	)
 }
