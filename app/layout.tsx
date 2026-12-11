@@ -8,6 +8,14 @@ import { ThemeProvider } from "@/components/provider/theme-provider"
 import { PageCurtain } from "@/components/custom/page-curtain"
 import Navbar from "@/components/custom/navigation"
 import { SmoothScroll } from "@/components/custom/smooth-scroll"
+import type { Viewport } from "next"
+
+export const viewport: Viewport = {
+	width: "device-width",
+	initialScale: 1,
+	maximumScale: 1,
+	userScalable: false,
+}
 
 const outfit = Outfit({ subsets: ["latin"], variable: "--font-sans" })
 
@@ -28,7 +36,9 @@ export default function RootLayout({
 			data-scroll-behavior="smooth"
 			suppressHydrationWarning
 		>
-			<body className={`${outfit.variable} min-h-lvh flex flex-col antialiased`}>
+			<body
+				className={`${outfit.variable} min-h-lvh flex flex-col antialiased`}
+			>
 				<ThemeProvider
 					attribute="class"
 					enableSystem={false}
