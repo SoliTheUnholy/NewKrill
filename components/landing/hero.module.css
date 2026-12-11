@@ -31,16 +31,14 @@
 .title em { font-family: Georgia,serif; font-weight: 400; letter-spacing: -.075em; }
 .scroll { position: absolute; inset: auto 7vw 1.5rem; border-top: 1px solid rgb(255 255 255 / .45); padding-top: .9rem; display: flex; align-items: center; gap: .6rem; width: auto; font-size: .82rem; }
 @media (width < 48rem) {
-  .stage { position: relative; grid-template-rows: 1fr auto; }
+  .stage { grid-template-rows: 1fr auto; }
   .visual::after { background: linear-gradient(0deg, rgb(5 15 42 / .2) 0%, rgb(8 28 76 / .2) 43%, rgb(8 28 76 / .2) 100%); }
   .copy { min-width: 0; padding: 7rem 6vw 2rem; }
   .title { font-size: clamp(2.75rem, 12vw, 5rem); line-height: .98; }
   .scroll { position: static; margin-inline: 6vw; padding-block: 1rem max(1rem, env(safe-area-inset-bottom)); }
 }
-@media (width < 48rem), (prefers-reduced-motion: reduce) {
-  .visual, .copy { transform: none !important; filter: none !important; opacity: 1 !important; }
-}
 @media (prefers-reduced-motion: reduce) {
+  .visual, .copy { transform: none !important; filter: none !important; opacity: 1 !important; }
   .stage { position: relative; }
 }
 .copy:focus-within { opacity: 1 !important; }

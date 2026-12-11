@@ -27,6 +27,7 @@ export interface GradientASCIIProps extends Omit<HTMLAttributes<HTMLDivElement>,
   scrambleRadius?: number;
   clickEffect?: GradientASCIIClickEffect;
   intro?: boolean;
+  paused?: boolean;
   lightMode?: boolean;
   fontFamily?: string;
   dpr?: number;
@@ -54,6 +55,7 @@ type Settings = {
   scrambleRadius: number;
   clickEffect: number;
   intro: boolean;
+  paused: boolean;
   lightMode: boolean;
   fontFamily: string;
   dpr?: number;
@@ -510,6 +512,7 @@ const GradientASCII = ({
   scrambleRadius = 0.1,
   clickEffect = 'wave',
   intro = true,
+  paused = false,
   lightMode = false,
   fontFamily = DEFAULT_FONT,
   dpr,
@@ -542,6 +545,7 @@ const GradientASCII = ({
     scrambleRadius: clamp(scrambleRadius, 0.02, 0.4),
     clickEffect: CLICK_EFFECTS[clickEffect] ?? 1,
     intro,
+    paused,
     lightMode,
     fontFamily: fontFamily || DEFAULT_FONT,
     dpr
@@ -768,8 +772,8 @@ const GradientASCII = ({
       sizeTarget(
         gl,
         fieldTarget,
-        Math.max(1, Math.round(canvas.width / 2)),
-        Math.max(1, Math.round(canvas.height / 2))
+        Math.max(1, Math.round(canvas.width / 4)),
+        Math.max(1, Math.round(canvas.height / 4))
       );
       const haloWidth = Math.max(1, Math.round(canvas.width / 4));
       const haloHeight = Math.max(1, Math.round(canvas.height / 4));
@@ -838,7 +842,7 @@ const GradientASCII = ({
       }
       updateInput(dt);
       draw();
-      const busy = !reduce || introClock < 1 || clicks.length > 0 || trail.length > 0;
+      const busy = (!reduce && !s.paused) || introClock < 1;
       if (busy) raf = requestAnimationFrame(frame);
       else last = 0;
     };
@@ -858,9 +862,10 @@ const GradientASCII = ({
     };
 
     const onPointerMove = (event: PointerEvent) => {
-      locate(event);
       const s = settingsRef.current;
-      if (!pointer.inside || !s.mouseInteraction || reduce) return;
+      if (s.paused || !visible || !s.mouseInteraction || reduce) return;
+      locate(event);
+      if (!pointer.inside) return;
       const head = trail[0];
       const gap = head ? Math.hypot(pointer.x - head.x, pointer.y - head.y) : Infinity;
       if (gap < TRAIL_STEP) return;
@@ -877,9 +882,10 @@ const GradientASCII = ({
     };
 
     const onPointerDown = (event: PointerEvent) => {
-      locate(event);
       const s = settingsRef.current;
-      if (!pointer.inside || !s.clickEffect || reduce) return;
+      if (s.paused || !visible || !s.clickEffect || reduce) return;
+      locate(event);
+      if (!pointer.inside) return;
       clicks.unshift({ x: pointer.x, y: pointer.y, age: 0 });
       if (clicks.length > MAX_CLICKS) clicks.pop();
       wake();

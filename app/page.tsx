@@ -16,7 +16,7 @@ export default function HomePage() {
     <div id="top" className="isolate -mt-[4.75rem] sm:-mt-20">
       <main>
         <ScrollZoomHero />
-        <div className="relative z-10 bg-background md:motion-safe:-mt-[100svh]">
+        <div className="relative z-10 bg-background motion-safe:-mt-[100svh]">
           <ScrollTextLines />
           <WordReveal />
           <ServicesGallery />

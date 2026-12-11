@@ -1,12 +1,13 @@
 import GradientASCII from "@/components/backgrounds/gradient-ascii"
 
-export function HomeBackground() {
+export function HomeBackground({ paused }: { paused: boolean }) {
 	return (
 		<div
 			aria-hidden="true"
 			className="absolute inset-0"
 		>
 			<GradientASCII
+				paused={paused}
 				colors={["#1e3fd8", "#f6f8ff", "#a5d8ff", "#38bdf8"]}
 				shape="horizon"
 				characters=" =+xX0S8#@"
