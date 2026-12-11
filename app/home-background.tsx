@@ -6,7 +6,7 @@ export function HomeBackground({ paused }: { paused: boolean }) {
 			aria-hidden="true"
 			className="absolute inset-0"
 		>
-			<GradientASCII
+			{/* <GradientASCII
 				paused={paused}
 				colors={["#1e3fd8", "#f6f8ff", "#a5d8ff", "#38bdf8"]}
 				shape="horizon"
@@ -30,7 +30,7 @@ export function HomeBackground({ paused }: { paused: boolean }) {
 				clickEffect="wave"
 				intro
 				lightMode={false}
-			/>
+			/> */}
 		</div>
 	)
 }
